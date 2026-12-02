@@ -1,10 +1,4 @@
-from pathlib import Path
-
-# Support the Run button and imports from the project folder.
-if __package__:
-    from .fd001_loader import columns, load_fd001_splits
-else:
-    from fd001_loader import columns, load_fd001_splits
+import fd001_loader as loader
 
 
 def summarize_data(data):
@@ -12,30 +6,33 @@ def summarize_data(data):
         raise ValueError("Summarize one train or test split at a time.")
     # Count cycles for each engine in the loaded data.
     cycles = data.groupby("engine_id")["cycle"].agg(["min", "max", "count"])
+    history = cycles["count"].describe()
+
     # Keep every row involved in a repeated engine-cycle pair.
-    duplicate_records = data.loc[data.duplicated(["engine_id", "cycle"], keep=False), columns]
-    duplicate_counts = duplicate_records.groupby(["engine_id", "cycle"]).size().reset_index(name="records")
+    repeated_cycles = data.duplicated(loader.engine_cycle, keep=False)
+    duplicate_records = data.loc[repeated_cycles, loader.columns]
 
     # Return the results so a page or another script can use them.
-    summary = {
+    return {
         "records": len(data),
         "engines": len(cycles),
-        "shortest_history": cycles["count"].min(),
-        "longest_history": cycles["count"].max(),
-        "average_history": cycles["count"].mean(),
+        "shortest_history": history["min"],
+        "longest_history": history["max"],
+        "average_history": history["mean"],
         "first_cycle": data["cycle"].min(),
         "last_cycle": data["cycle"].max(),
         "missing_values": data.isna().sum().sum(),
-        "duplicate_rows": data.duplicated(subset=columns).sum(),
-        "duplicate_engine_cycles": data.duplicated(["engine_id", "cycle"]).sum(),
+        "duplicate_rows": data.duplicated(subset=loader.columns).sum(),
+        "duplicate_engine_cycles": data.duplicated(loader.engine_cycle).sum(),
         "duplicate_records": duplicate_records,
-        "duplicate_counts": duplicate_counts,
+        "duplicate_counts": (
+            duplicate_records.groupby(loader.engine_cycle).size().reset_index(name="records")
+        ),
         "cycles_per_engine": cycles,
-        "history_statistics": cycles["count"].describe(),
+        "history_statistics": history,
         # Identity columns are labels, so only summarize settings and readings.
-        "statistics": data[columns[2:]].describe().T,
+        "statistics": data[loader.measurement_columns].describe().T,
     }
-    return summary
 
 
 def summarize_splits(splits):
@@ -54,15 +51,12 @@ def summarize_splits(splits):
 
 # Print the examples only when this file is started directly.
 if __name__ == "__main__":
-    folder = Path(__file__).resolve().parent.parent / "data/raw"
-
-    splits = load_fd001_splits(folder)
-    summaries = summarize_splits(splits)
+    summaries = summarize_splits(loader.load_fd001_splits())
     overall = summaries["overall"]
     print(f"Overall FD001: {overall['records']:,} records across {overall['engines']} engine runs.")
 
     # Show separate statistics for the two splits.
-    for name in ["train", "test"]:
+    for name in ("train", "test"):
         summary = summaries[name]
         print(f"\n{name.upper()} FD001")
         print(f"Records: {summary['records']} | Engines: {summary['engines']}")

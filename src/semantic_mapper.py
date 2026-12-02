@@ -49,7 +49,7 @@ def map_engine(engine_data):
         graph.add((reading, CAUSALLENS.measuredBy, sensor))
         graph.add(
             (reading, CAUSALLENS.sensorValue,
-             Literal(float(row["sensor_2"]), datatype=XSD.double))
+             Literal(float(row["lpc_exit_temperature"]), datatype=XSD.double))  ##
         )
 
     return graph

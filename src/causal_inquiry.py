@@ -2,10 +2,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-if __package__:
-    from .fd001_sensors import sensors
-else:
-    from fd001_sensors import sensors
+from .fd001_sensors import sensors
 
 SCHEMA_VERSION = "1.0"  # Format of JSON
 VALID_STATUSES = {"not_evaluated", "candidate", "supported", "rejected"}  # Represents relationship's lifecycle.

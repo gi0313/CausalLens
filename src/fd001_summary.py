@@ -4,15 +4,15 @@ import fd001_loader as loader
 def summarize_data(data):
     if data["split"].nunique() != 1:
         raise ValueError("Summarize one train or test split at a time.")
-    # Count cycles for each engine in the loaded data.
     cycles = data.groupby("engine_id")["cycle"].agg(["min", "max", "count"])
+    # https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html
     history = cycles["count"].describe()
 
     # Keep every row involved in a repeated engine-cycle pair.
-    repeated_cycles = data.duplicated(loader.engine_cycle, keep=False)
-    duplicate_records = data.loc[repeated_cycles, loader.columns]
+    duplicate_records = data.loc[
+        data.duplicated(loader.engine_cycle, keep=False), loader.columns
+    ]
 
-    # Return the results so a page or another script can use them.
     return {
         "records": len(data),
         "engines": len(cycles),
@@ -49,16 +49,14 @@ def summarize_splits(splits):
     }
 
 
-# Print the examples only when this file is started directly.
 if __name__ == "__main__":
     summaries = summarize_splits(loader.load_fd001_splits())
     overall = summaries["overall"]
-    print(f"Overall FD001: {overall['records']:,} records across {overall['engines']} engine runs.")
+    print(f"Overall {loader.DATASET}: {overall['records']:,} records across {overall['engines']} engine runs.")
 
-    # Show separate statistics for the two splits.
-    for name in ("train", "test"):
+    for name in loader.SPLIT_FILES:
         summary = summaries[name]
-        print(f"\n{name.upper()} FD001")
+        print(f"\n{name.upper()} {loader.DATASET}")
         print(f"Records: {summary['records']} | Engines: {summary['engines']}")
         print(f"Missing values: {summary['missing_values']}")
         print(f"Extra duplicate rows: {summary['duplicate_rows']}")

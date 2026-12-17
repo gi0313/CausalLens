@@ -1,454 +1,325 @@
-@prefix : <http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/> .
+@prefix : <http://www.semanticweb.org/zainabalemara/ontologies/causallens/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@base <http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/> .
 
-<http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3> rdf:type owl:Ontology .
+<http://www.semanticweb.org/zainabalemara/ontologies/causallens> a owl:Ontology ;
+    owl:imports sosa:,
+        ssn: .
+
+:BPR_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_FanAir ;
+    sosa:hasSimpleResult "8.4195"^^xsd:string ;
+    sosa:madeBySensor :Engine1_BypassRatioSensor ;
+    sosa:observedProperty :BypassRatio .
+
+:NRc_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_Core ;
+    sosa:hasSimpleResult "8138.62 rpm"^^xsd:string ;
+    sosa:madeBySensor :Engine1_CorrectedCoreSpeedSensor ;
+    sosa:observedProperty :CorrectedCoreSpeed .
+
+:NRf_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_Fan ;
+    sosa:hasSimpleResult "2388.02 rpm"^^xsd:string ;
+    sosa:madeBySensor :Engine1_CorrectedFanSpeedSensor ;
+    sosa:observedProperty :CorrectedFanSpeed .
+
+:Nc_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_Core ;
+    sosa:hasSimpleResult "9046.19 rpm"^^xsd:string ;
+    sosa:madeBySensor :Engine1_CoreRotationalSpeedSensor ;
+    sosa:observedProperty :PhysicalCoreSpeed .
+
+:Nf_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_Fan ;
+    sosa:hasSimpleResult "2388.06 rpm"^^xsd:string ;
+    sosa:madeBySensor :Engine1_FanRotationalSpeedSensor ;
+    sosa:observedProperty :PhysicalFanSpeed .
+
+:Nf_dmd_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_Fan ;
+    sosa:hasSimpleResult "2388 rpm"^^xsd:string ;
+    sosa:madeBySensor :Engine1_DemandedFanSpeedSensor ;
+    sosa:observedProperty :DemandedFanSpeed .
+
+:P15_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_BypassDuctAir ;
+    sosa:hasSimpleResult "21.61 psia"^^xsd:string ;
+    sosa:madeBySensor :Engine1_BypassDuctPressureSensor ;
+    sosa:observedProperty :TotalPressureInBypassDuct .
+
+:P2_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_FanInletAir ;
+    sosa:hasSimpleResult "14.62 psia"^^xsd:string ;
+    sosa:madeBySensor :Engine1_FanInletPressureSensor ;
+    sosa:observedProperty :PressureAtFanInlet .
+
+:P30_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_HPCOutletAir ;
+    sosa:hasSimpleResult "554.36 psia"^^xsd:string ;
+    sosa:madeBySensor :Engine1_HPCOutletPressureSensor ;
+    sosa:observedProperty :TotalPressureAtHPCOutlet .
+
+:PCNfR_dmd_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_Fan ;
+    sosa:hasSimpleResult "100.00 rpm"^^xsd:string ;
+    sosa:madeBySensor :Engine1_DemandedCorrectedFanSpeedSensor ;
+    sosa:observedProperty :DemandedCorrectedFanSpeed .
+
+:Ps30_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_HPCOutletAir ;
+    sosa:hasSimpleResult "47.47 psia"^^xsd:string ;
+    sosa:madeBySensor :Engine1_HPCOutletStaticPressureSensor ;
+    sosa:observedProperty :StaticPressureAtHPCOutlet .
+
+:T24_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_LPCOutletAir ;
+    sosa:hasSimpleResult "641.82 °R"^^xsd:string ;
+    sosa:madeBySensor :Engine1_LPCOutletTemperatureSensor ;
+    sosa:observedProperty :TotalTemperatureAtLPCOutlet .
+
+:T2_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_FanInletAir ;
+    sosa:hasSimpleResult "518.67 °R"^^xsd:string ;
+    sosa:madeBySensor :Engine1_FanInletTemperatureSensor ;
+    sosa:observedProperty :TotalTemperatureAtFanInlet .
+
+:T30_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_HPCOutletAir ;
+    sosa:hasSimpleResult "1589.70 °R"^^xsd:string ;
+    sosa:madeBySensor :Engine1_HPCOutletTemperatureSensor ;
+    sosa:observedProperty :TotalTemperatureAtHPCOutlet .
+
+:T50_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_LPTOutletGas ;
+    sosa:hasSimpleResult "1400.60 °R"^^xsd:string ;
+    sosa:madeBySensor :Engine1_LPTOutletTemperatureSensor ;
+    sosa:observedProperty :TotalTemperatureAtLPTOutlet .
+
+:W31_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_HPTCoolingAir ;
+    sosa:hasSimpleResult "39.06 lbm/s"^^xsd:string ;
+    sosa:madeBySensor :Engine1_HPTCoolantBleedSensor ;
+    sosa:observedProperty :HPTCoolantBleedFlow .
 
-#################################################################
-#    Object Properties
-#################################################################
+:W32_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_LPTCoolingAir ;
+    sosa:hasSimpleResult "23.4190 lbm/s"^^xsd:string ;
+    sosa:madeBySensor :Engine1_LPTCoolantBleedSensor ;
+    sosa:observedProperty :LPTCoolantBleedFlow .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/hasCycle
-:hasCycle rdf:type owl:ObjectProperty ;
-          rdfs:subPropertyOf owl:topObjectProperty ;
-          rdfs:domain :EngineRun ;
-          rdfs:range :CycleRecord ;
-          rdfs:comment "Connects an EngineRun to a CycleRecord." .
+:epr_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_GasPath ;
+    sosa:hasSimpleResult "1.30"^^xsd:string ;
+    sosa:madeBySensor :Engine1_EnginePressureRatioSensor ;
+    sosa:observedProperty :EnginePressureRatio .
 
+:farB_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_BurnerFuelAirMixture ;
+    sosa:hasSimpleResult "0.03"^^xsd:string ;
+    sosa:madeBySensor :Engine1_BurnerFuelAirRatioSensor ;
+    sosa:observedProperty :BurnerFuelAirRatio .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/hasOperatingCondition
-:hasOperatingCondition rdf:type owl:ObjectProperty ;
-                       rdfs:subPropertyOf owl:topObjectProperty ;
-                       rdfs:domain :CycleRecord ;
-                       rdfs:range :OperatingCondition ;
-                       rdfs:comment "Connects a CycleRecord to the OperatingCondition for that cycle." .
+:htBleed_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_BleedAir ;
+    sosa:hasSimpleResult "392"^^xsd:string ;
+    sosa:madeBySensor :Engine1_BleedEnthalpySensor ;
+    sosa:observedProperty :BleedEnthalpy .
 
+:phi_Engine1_Cycle1 a owl:NamedIndividual,
+        sosa:Observation ;
+    sosa:hasFeatureOfInterest :Engine1_BurnerFuel ;
+    sosa:hasSimpleResult "521.66 pps/psi"^^xsd:string ;
+    sosa:madeBySensor :Engine1_FuelFlowToPs30RatioSensor ;
+    sosa:observedProperty :FuelFlowToPs30Ratio .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/hasReading
-:hasReading rdf:type owl:ObjectProperty ;
-            rdfs:subPropertyOf owl:topObjectProperty ;
-            rdfs:domain :CycleRecord ;
-            rdfs:range :SensorReading ;
-            rdfs:comment "Connects a CycleRecord to a SensorReading." .
+:BleedEnthalpy a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
+:BurnerFuelAirRatio a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/hasRun
-:hasRun rdf:type owl:ObjectProperty ;
-        rdfs:subPropertyOf owl:topObjectProperty ;
-        rdfs:domain :Engine ;
-        rdfs:range :EngineRun ;
-        rdfs:comment "Connects an Engine to its EngineRun." .
+:BypassRatio a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
+:CorrectedCoreSpeed a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/measuredBy
-:measuredBy rdf:type owl:ObjectProperty ;
-            rdfs:subPropertyOf owl:topObjectProperty ;
-            rdfs:domain :SensorReading ;
-            rdfs:range :Sensor ;
-            rdfs:comment "Connects a SensorReading to the Sensor that produced the measurement." .
+:CorrectedFanSpeed a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
+:DemandedCorrectedFanSpeed a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/monitorsComponent
-:monitorsComponent rdf:type owl:ObjectProperty ;
-                   rdfs:subPropertyOf owl:topObjectProperty ;
-                   rdfs:domain :Sensor ;
-                   rdfs:range :Component ;
-                   rdfs:comment "Connects a Sensor to the engine Component that it is associated with." .
+:DemandedFanSpeed a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
+:Engine1_BleedAir a owl:NamedIndividual,
+        sosa:FeatureOfInterest .
 
-#################################################################
-#    Data properties
-#################################################################
+:Engine1_BleedEnthalpySensor a owl:NamedIndividual,
+        sosa:Sensor .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#sensorName
-:sensorName rdf:type owl:DatatypeProperty ;
-            rdfs:subPropertyOf owl:topDataProperty ;
-            rdfs:domain :Sensor ;
-            rdfs:range xsd:string .
+:Engine1_BurnerFuel a owl:NamedIndividual,
+        sosa:FeatureOfInterest .
 
+:Engine1_BurnerFuelAirMixture a owl:NamedIndividual,
+        sosa:FeatureOfInterest .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#sensorUnit
-:sensorUnit rdf:type owl:DatatypeProperty ;
-            rdfs:subPropertyOf owl:topDataProperty ;
-            rdfs:domain :Sensor ;
-            rdfs:range xsd:string .
+:Engine1_BurnerFuelAirRatioSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
+:Engine1_BypassDuctAir a owl:NamedIndividual,
+        sosa:FeatureOfInterest .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#sensorValue
-:sensorValue rdf:type owl:DatatypeProperty ;
-             rdfs:subPropertyOf owl:topDataProperty ;
-             rdfs:domain :SensorReading ;
-             rdfs:range xsd:double .
+:Engine1_BypassDuctPressureSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
+:Engine1_BypassRatioSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/cycleNumber
-:cycleNumber rdf:type owl:DatatypeProperty ;
-             rdfs:subPropertyOf owl:topDataProperty ;
-             rdfs:domain :CycleRecord ;
-             rdfs:range xsd:integer ;
-             rdfs:comment "Stores the cycle number for a CycleRecord." .
+:Engine1_CoreRotationalSpeedSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
+:Engine1_CorrectedCoreSpeedSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/sensorCode
-:sensorCode rdf:type owl:DatatypeProperty ;
-            rdfs:subPropertyOf owl:topDataProperty ;
-            rdfs:domain :Sensor ;
-            rdfs:range xsd:string ;
-            rdfs:comment "Stores the code used to identify a Sensor." .
+:Engine1_CorrectedFanSpeedSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
+:Engine1_DemandedCorrectedFanSpeedSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
-###  http://www.w3.org/2002/07/owl#topDataProperty
-owl:topDataProperty rdfs:domain :Sensor ;
-                    rdfs:range xsd:string .
+:Engine1_DemandedFanSpeedSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
+:Engine1_EnginePressureRatioSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
-#################################################################
-#    Classes
-#################################################################
+:Engine1_FanAir a owl:NamedIndividual,
+        sosa:FeatureOfInterest .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/Component
-:Component rdf:type owl:Class ;
-           rdfs:comment "Represents a physical part of the engine that can be related to sensor data or failure information." .
+:Engine1_FanInletPressureSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
+:Engine1_FanInletTemperatureSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/CycleRecord
-:CycleRecord rdf:type owl:Class ;
-             rdfs:comment "Represents one operating cycle or one time step in an engine run." .
+:Engine1_FanRotationalSpeedSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
+:Engine1_FuelFlowToPs30RatioSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/Engine
-:Engine rdf:type owl:Class ;
-        rdfs:comment "Represents one simulated turbofan engine unit being analyzed in CausalLens." .
+:Engine1_GasPath a owl:NamedIndividual,
+        sosa:FeatureOfInterest .
 
+:Engine1_HPCOutletPressureSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/EngineRun
-:EngineRun rdf:type owl:Class ;
-           rdfs:comment "Represents all recorded operating cycles for one simulated engine unit in one dataset split." .
+:Engine1_HPCOutletStaticPressureSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
+:Engine1_HPCOutletTemperatureSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/FailureMode
-:FailureMode rdf:type owl:Class ;
-             rdfs:comment "Represents a type of engine failure or degradation that the system may analyze." .
+:Engine1_HPTCoolantBleedSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
+:Engine1_HPTCoolingAir a owl:NamedIndividual,
+        sosa:FeatureOfInterest .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/OperatingCondition
-:OperatingCondition rdf:type owl:Class ;
-                    rdfs:comment "Represents the operating condition associated with an engine run or cycle." .
+:Engine1_LPCOutletAir a owl:NamedIndividual,
+        sosa:FeatureOfInterest .
 
+:Engine1_LPCOutletTemperatureSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/Sensor
-:Sensor rdf:type owl:Class ;
-        rdfs:comment "Represents a sensor measurement type used in the C-MAPSS data." .
+:Engine1_LPTCoolantBleedSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
+:Engine1_LPTCoolingAir a owl:NamedIndividual,
+        sosa:FeatureOfInterest .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/SensorReading
-:SensorReading rdf:type owl:Class ;
-               rdfs:comment "Represents one sensor measurement recorded for an engine cycle." .
+:Engine1_LPTOutletGas a owl:NamedIndividual,
+        sosa:FeatureOfInterest .
 
+:Engine1_LPTOutletTemperatureSensor a owl:NamedIndividual,
+        sosa:Sensor .
 
-#################################################################
-#    Individuals
-#################################################################
+:EnginePressureRatio a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Bleed_Air_System
-:Bleed_Air_System rdf:type owl:NamedIndividual ,
-                           :Component .
+:FuelFlowToPs30Ratio a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
+:HPTCoolantBleedFlow a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Combustor
-:Combustor rdf:type owl:NamedIndividual ,
-                    :Component .
+:LPTCoolantBleedFlow a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
+:PhysicalCoreSpeed a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Core
-:Core rdf:type owl:NamedIndividual ,
-               :Component .
+:PhysicalFanSpeed a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
+:PressureAtFanInlet a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Fan_Bypass
-:Fan_Bypass rdf:type owl:NamedIndividual ,
-                     :Component .
+:StaticPressureAtHPCOutlet a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
+:TotalPressureAtHPCOutlet a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Fan_Controller_N1
-:Fan_Controller_N1 rdf:type owl:NamedIndividual ,
-                            :Component .
+:TotalPressureInBypassDuct a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
+:TotalTemperatureAtFanInlet a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Fan_Inlet_LPT_Exit
-:Fan_Inlet_LPT_Exit rdf:type owl:NamedIndividual .
+:TotalTemperatureAtHPCOutlet a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
+:TotalTemperatureAtLPCOutlet a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Fuel_System
-:Fuel_System rdf:type owl:NamedIndividual ,
-                      :Component .
+:TotalTemperatureAtLPTOutlet a owl:NamedIndividual,
+        sosa:ObservableProperty .
 
+:Engine1_Core a owl:NamedIndividual,
+        sosa:FeatureOfInterest .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#HPC
-:HPC rdf:type owl:NamedIndividual ,
-              :Component .
+:Engine1_FanInletAir a owl:NamedIndividual,
+        sosa:FeatureOfInterest .
 
+:Engine1_HPCOutletAir a owl:NamedIndividual,
+        sosa:FeatureOfInterest .
 
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#HPT
-:HPT rdf:type owl:NamedIndividual ,
-              :Component .
+:Engine1_Fan a owl:NamedIndividual,
+        sosa:FeatureOfInterest .
 
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#High_Pressure_Shaft_N2
-:High_Pressure_Shaft_N2 rdf:type owl:NamedIndividual ,
-                                 :Component .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#LPC
-:LPC rdf:type owl:NamedIndividual ,
-              :Component .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#LPT
-:LPT rdf:type owl:NamedIndividual ,
-              :Component .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Low_Pressure_Shaft_N1
-:Low_Pressure_Shaft_N1 rdf:type owl:NamedIndividual ,
-                                :Component .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_BPR
-:Sensor_BPR rdf:type owl:NamedIndividual ,
-                     :Sensor ;
-            :monitorsComponent :Core ,
-                               :Fan_Bypass ;
-            :sensorName "Bypass ratio" ;
-            :sensorUnit "unitless" ;
-            :sensorCode "BPR" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_NRc
-:Sensor_NRc rdf:type owl:NamedIndividual ,
-                     :Sensor ;
-            :monitorsComponent :High_Pressure_Shaft_N2 ;
-            :sensorName "Corrected core speed" ;
-            :sensorUnit "rpm" ;
-            :sensorCode "NRc" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_NRf
-:Sensor_NRf rdf:type owl:NamedIndividual ,
-                     :Sensor ;
-            :monitorsComponent :Low_Pressure_Shaft_N1 ;
-            :sensorName "Corrected fan speed" ;
-            :sensorUnit "rpm" ;
-            :sensorCode "NRf" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_Nc
-:Sensor_Nc rdf:type owl:NamedIndividual ,
-                    :Sensor ;
-           :monitorsComponent :High_Pressure_Shaft_N2 ;
-           :sensorName "Core speed" ;
-           :sensorUnit "rpm" ;
-           :sensorCode "Nc" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_Nf
-:Sensor_Nf rdf:type owl:NamedIndividual ,
-                    :Sensor ;
-           :monitorsComponent :Low_Pressure_Shaft_N1 ;
-           :sensorName "Fan speed" ;
-           :sensorUnit "rpm" ;
-           :sensorCode "Nf" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_Nf_dmd
-:Sensor_Nf_dmd rdf:type owl:NamedIndividual ,
-                        :Sensor ;
-               :monitorsComponent :Fan_Controller_N1 ;
-               :sensorName "Requested fan speed" ;
-               :sensorUnit "rpm" ;
-               :sensorCode "Nf_dmd" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_P15
-:Sensor_P15 rdf:type owl:NamedIndividual ,
-                     :Sensor ;
-            :monitorsComponent :Fan_Bypass ;
-            :sensorName "Bypass-duct pressure" ;
-            :sensorUnit "psia" ;
-            :sensorCode "P15" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_P2
-:Sensor_P2 rdf:type owl:NamedIndividual ,
-                    :Sensor ;
-           :monitorsComponent :Fan ;
-           :sensorName "Fan-inlet pressure" ;
-           :sensorUnit "psia" ;
-           :sensorCode "P2" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_P30
-:Sensor_P30 rdf:type owl:NamedIndividual ,
-                     :Sensor ;
-            :monitorsComponent :HPC ;
-            :sensorName "HPC-exit total pressure" ;
-            :sensorUnit "psia" ;
-            :sensorCode "P30" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_PCNfR_dmd
-:Sensor_PCNfR_dmd rdf:type owl:NamedIndividual ,
-                           :Sensor ;
-                  :monitorsComponent :Fan_Controller_N1 ;
-                  :sensorName "Requested corrected fan speed" ;
-                  :sensorCode "PCNfR_dmd" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_Ps30
-:Sensor_Ps30 rdf:type owl:NamedIndividual ,
-                      :Sensor ;
-             :monitorsComponent :HPC ;
-             :sensorName "HPC-exit static pressure" ;
-             :sensorUnit "psia" ;
-             :sensorCode "Ps30" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_T24
-:Sensor_T24 rdf:type owl:NamedIndividual ,
-                     :Sensor ;
-            :monitorsComponent :LPC ;
-            :sensorName "LPC-exit temperature" ;
-            :sensorUnit "°R" ;
-            :sensorCode "T24" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_T30
-:Sensor_T30 rdf:type owl:NamedIndividual ,
-                     :Sensor ;
-            :monitorsComponent :HPC ;
-            :sensorName "HPC-exit temperature" ;
-            :sensorUnit "°R" ;
-            :sensorCode "T30" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_T50
-:Sensor_T50 rdf:type owl:NamedIndividual ,
-                     :Sensor ;
-            :monitorsComponent :LPT ;
-            :sensorName "LPT-exit temperature" ;
-            :sensorUnit "°R" ;
-            :sensorCode "T50" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_W31
-:Sensor_W31 rdf:type owl:NamedIndividual ,
-                     :Sensor ;
-            :monitorsComponent :HPT ;
-            :sensorName "HPT cooling-air flow" ;
-            :sensorUnit "lbm/s" ;
-            :sensorCode "W31" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_W32
-:Sensor_W32 rdf:type owl:NamedIndividual ,
-                     :Sensor ;
-            :monitorsComponent :LPT ;
-            :sensorName "LPT cooling-air flow" ;
-            :sensorUnit "lbm/s" ;
-            :sensorCode "W32" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_epr
-:Sensor_epr rdf:type owl:NamedIndividual ,
-                     :Sensor ;
-            :monitorsComponent :LPT ,
-                               :Fan ;
-            :sensorName "Pressure ratio P50/P2" ;
-            :sensorUnit "unitless" ;
-            :sensorCode "epr" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_farB
-:Sensor_farB rdf:type owl:NamedIndividual ,
-                      :Sensor ;
-             :monitorsComponent :Combustor ;
-             :sensorName "Burner fuel-air ratio" ;
-             :sensorUnit "unitless" ;
-             :sensorCode "farB" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_htBleed
-:Sensor_htBleed rdf:type owl:NamedIndividual ,
-                         :Sensor ;
-                :monitorsComponent :Bleed_Air_System ;
-                :sensorName "Bleed enthalpy" ;
-                :sensorCode "htBleed" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3#Sensor_phi
-:Sensor_phi rdf:type owl:NamedIndividual ,
-                     :Sensor ;
-            :monitorsComponent :Fuel_System ,
-                               :HPC ;
-            :sensorName "Fuel flow / HPC static pressure" ;
-            :sensorUnit "pps/psi" ;
-            :sensorCode "phi" .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/Condition_1
-:Condition_1 rdf:type owl:NamedIndividual ,
-                      :OperatingCondition ;
-             rdfs:comment "Represents one example operating condition in the ontology." .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/Cycle_1
-:Cycle_1 rdf:type owl:NamedIndividual ,
-                  :CycleRecord ;
-         :hasOperatingCondition :Condition_1 ;
-         :hasReading :Reading_T2_Cycle1 ;
-         :cycleNumber 1 ;
-         rdfs:comment "Represents one example operating cycle in the ontology." .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/Engine_1
-:Engine_1 rdf:type owl:NamedIndividual ,
-                   :Engine ;
-          :hasRun :Run_1 ;
-          rdfs:comment "Represents one example engine individual in the ontology." .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/Fan
-:Fan rdf:type owl:NamedIndividual ,
-              :Component ;
-     rdfs:comment "Represents one example engine component used in the ontology prototype." .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/Reading_T2_Cycle1
-:Reading_T2_Cycle1 rdf:type owl:NamedIndividual ,
-                            :SensorReading ;
-                   :measuredBy :Sensor_T2 ;
-                   rdfs:comment "Represents one example sensor reading recorded during Cycle 1." .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/Run_1
-:Run_1 rdf:type owl:NamedIndividual ,
-                :EngineRun ;
-       :hasCycle :Cycle_1 ;
-       rdfs:comment "Represents one example engine run in the ontology." .
-
-
-###  http://www.semanticweb.org/zainabalemara/ontologies/2026/9/untitled-ontology-3/Sensor_T2
-:Sensor_T2 rdf:type owl:NamedIndividual ,
-                    :Sensor ;
-           :monitorsComponent :Fan ;
-           :sensorName "Fan-inlet temperature" ;
-           :sensorUnit "°R" ;
-           :sensorCode "T2" ;
-           rdfs:comment "Represents one example sensor used in the ontology." .
-
-
-###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

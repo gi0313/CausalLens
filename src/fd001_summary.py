@@ -5,10 +5,8 @@ def summarize_data(data):
     if data["split"].nunique() != 1:
         raise ValueError("Summarize one train or test split at a time.")
     cycles = data.groupby("engine_id")["cycle"].agg(["min", "max", "count"])
-    # https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html
     history = cycles["count"].describe()
 
-    # Keep every row involved in a repeated engine-cycle pair.
     duplicate_records = data.loc[
         data.duplicated(loader.engine_cycle, keep=False), loader.columns
     ]
@@ -30,7 +28,6 @@ def summarize_data(data):
         ),
         "cycles_per_engine": cycles,
         "history_statistics": history,
-        # Identity columns are labels, so only summarize settings and readings.
         "statistics": data[loader.measurement_columns].describe().T,
     }
 
@@ -38,7 +35,6 @@ def summarize_data(data):
 def summarize_splits(splits):
     train = summarize_data(splits["train"])
     test = summarize_data(splits["test"])
-    # Train engine 1 and test engine 1 count as two separate runs.
     return {
         "train": train,
         "test": test,
@@ -67,6 +63,5 @@ if __name__ == "__main__":
         print("Cycles per engine: describe()")
         print(summary["history_statistics"].round(2).to_string())
         print("Operating conditions and measurements: describe()")
-        # Keep small values visible and avoid displaying negative zero.
         display = summary["statistics"].round(8).replace(-0.0, 0.0)
         print(display.to_string(float_format="{:.8g}".format))
